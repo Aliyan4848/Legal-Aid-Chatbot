@@ -2,7 +2,7 @@ import { create } from 'zustand';
 
 export interface Message {
   id: string;
-  role: 'user' | 'assistant';
+  role: 'user' | 'assistant' | 'error';
   content: string;
   timestamp: Date;
 }
@@ -22,7 +22,7 @@ export interface ChatStore {
 
 export const useChatStore = create<ChatStore>((set) => ({
   messages: [],
-  sessionId: `session-${Date.now()}`,
+  sessionId: '',
   isLoading: false,
   selectedCategory: '',
 
